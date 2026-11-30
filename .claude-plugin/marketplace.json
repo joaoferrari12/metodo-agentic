@@ -1,12 +1,12 @@
 {
   "name": "joaoferrari12",
   "owner": { "name": "João Victor Ferrari", "url": "https://github.com/joaoferrari12" },
-  "description": "Skills for shipping production software with Claude Code: runs, guards that refuse, batteries that log right and wrong, and verdicts measured in git.",
+  "description": "Skills for shipping production software with Claude Code: runs, guards that refuse, batteries that log right and wrong, parallel agents with a board, and verdicts measured in git.",
   "plugins": [
     {
       "name": "metodo-agentic",
       "source": "./plugin",
-      "description": "Seven skills that turn 'remember to' into scripts that refuse, and 'are we done?' into a verdict with numbers.",
+      "description": "Eleven skills that turn 'remember to' into scripts that refuse, and 'are we done?' into a verdict with numbers, now including parallel sessions, worktree builders, quiet-machine batteries and hard rules for browser agents.",
       "category": "development",
       "tags": ["workflow", "guards", "testing", "documentation", "git", "claude-code"]
     }

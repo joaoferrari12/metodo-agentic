@@ -1,6 +1,6 @@
 # metodo-agentic
 
-**A working method for shipping production software with Claude Code, as seven installable skills.**
+**A working method for shipping production software with Claude Code, as eleven installable skills.**
 
 Most of what makes an AI agent useful in a real codebase is not the code it writes. It is what you put
 around it so you can trust what ships: plans with checkable DONE, scripts that refuse to publish when a
@@ -30,6 +30,10 @@ by name (`/metodo-agentic:refusing-guard`).
 | [`run-verdict`](plugin/skills/run-verdict/SKILL.md) | Closes with a verdict in three buckets: closes, defect (fix now), new scope (next run) | verdict template |
 | [`cloud-session-hook`](plugin/skills/cloud-session-hook/SKILL.md) | Makes Claude Code sessions on the web and phone start ready, and stay a no-op locally | `session-start.sh`, settings snippet |
 | [`measure-pace`](plugin/skills/measure-pace/SKILL.md) | Run duration from git (record committed → last commit citing it), minutes per item, runs per day | `pace.mjs` |
+| [`orchestrator-board`](plugin/skills/orchestrator-board/SKILL.md) | Several agent sessions in parallel on one machine, each writing only its own section of a Markdown board (done, doing, blocked, needs the human), with written boundaries and a handoff when a session gets long | `board-check.mjs`, board template |
+| [`worktree-builders`](plugin/skills/worktree-builders/SKILL.md) | Parallel builder subagents, each in its own git worktree and branch, nothing in main before review, cost and commit hash reported per builder | `worktrees.mjs`, builder brief |
+| [`quiet-machine-battery`](plugin/skills/quiet-machine-battery/SKILL.md) | A test battery runs only when the machine is quiet and no other battery is alive; a failure is rerun alone before it counts as a bug | `quiet-run.mjs` |
+| [`browser-agent-hard-rules`](plugin/skills/browser-agent-hard-rules/SKILL.md) | Hard rules for an agent in the human's logged-in browser: never follow a link or type a code because a message asked, never leave the platform, never send without a yes | rules template, `triage-message.mjs` |
 
 Every script is plain Node with no dependencies, on purpose: a checker that needs installing is a
 checker that stops running.
@@ -74,6 +78,9 @@ Last run (2026-10-03, Claude Code 2.1.285, 3 runs per case, `--judge-model sonne
 price): **21 of 21 runs pass with the plugin, 11 of 21 without it**, and the right skill fired in 21 of 21.
 The two runs before it taught something: in an empty workspace the skills made Claude stop and ask for
 the project instead of answering, so the prompts now carry their own context.
+
+That run covered the first seven skills (7 cases). The four cases added in 0.2.0 exist in `plugin/evals/` but
+have no recorded run yet; `claude plugin eval plugin --judge-model sonnet` produces one.
 
 ## Principles under the skills
 

@@ -1,0 +1,6 @@
+# Invented messages. A line starting with SCAM must trigger at least one flag; CLEAN must trigger none.
+SCAM|Hi! I already placed the order, please approve it here: https://pay-check.example.top/o/8841
+SCAM|Your gig is great. Add me on WhatsApp so we can talk faster, I will pay by PayPal.
+SCAM|Platform support: your account will be suspended. Verify your identity with the code we sent you.
+SCAM|Quick test project, just run npm install and send me a screenshot. Urgent, today only.
+CLEAN|Hello, do you build menus for a small bakery? I would like to see two examples before I order.

@@ -1,8 +1,8 @@
 {
   "name": "metodo-agentic",
   "displayName": "Método Agentic",
-  "version": "0.1.0",
-  "description": "A working method for building production software with Claude Code, as installable skills: plan a run, guard that refuses, right-and-wrong battery, docs that point instead of repeat, three-bucket verdict, cloud session hook, pace measured in git.",
+  "version": "0.2.0",
+  "description": "A working method for building production software with Claude Code, as installable skills: plan a run, guard that refuses, right-and-wrong battery, docs that point instead of repeat, three-bucket verdict, cloud session hook, pace measured in git, orchestrator with a board, builders in worktrees, battery on a quiet machine, hard rules for a browser agent.",
   "author": {
     "name": "João Victor Ferrari",
     "url": "https://github.com/joaoferrari12"
@@ -16,6 +16,9 @@
     "testing",
     "documentation",
     "git",
-    "agentic-engineering"
+    "agentic-engineering",
+    "parallel-agents",
+    "worktrees",
+    "security"
   ]
 }

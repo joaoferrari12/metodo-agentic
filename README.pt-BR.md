@@ -1,6 +1,6 @@
 # metodo-agentic
 
-**Um método de trabalho para pôr software em produção com o Claude Code, em sete skills instaláveis.**
+**Um método de trabalho para pôr software em produção com o Claude Code, em onze skills instaláveis.**
 
 O que torna um agente de IA útil numa base de código de verdade não é o código que ele escreve. É o que
 você põe em volta para confiar no que sai: plano com PRONTO que se confere, script que recusa publicar
@@ -30,6 +30,10 @@ chama pelo nome (`/metodo-agentic:refusing-guard`). As skills estão em inglês.
 | [`run-verdict`](plugin/skills/run-verdict/SKILL.md) | Fecha com veredito em três baldes: fecha, defeito (conserta agora), escopo novo (próxima corrida) | molde do veredito |
 | [`cloud-session-hook`](plugin/skills/cloud-session-hook/SKILL.md) | Faz a sessão do Claude Code na web e no celular começar pronta, sem fazer nada no computador | `session-start.sh`, trecho de settings |
 | [`measure-pace`](plugin/skills/measure-pace/SKILL.md) | Duração da corrida pelo git (registro commitado → último commit que o cita), minutos por item, corridas por dia | `pace.mjs` |
+| [`orchestrator-board`](plugin/skills/orchestrator-board/SKILL.md) | Várias sessões de agente em paralelo na mesma máquina, cada uma escrevendo só na própria seção de um painel em Markdown (feito, fazendo, travado, precisa da pessoa), com fronteiras escritas e passagem de bastão quando a sessão fica longa | `board-check.mjs`, molde do painel |
+| [`worktree-builders`](plugin/skills/worktree-builders/SKILL.md) | Construtores em paralelo, cada um na sua git worktree e branch, nada no main antes da revisão, custo e hash do commit relatados por construtor | `worktrees.mjs`, briefing do construtor |
+| [`quiet-machine-battery`](plugin/skills/quiet-machine-battery/SKILL.md) | A bateria de teste só roda com a máquina quieta e sem outra bateria viva; a reprovação roda de novo sozinha antes de contar como defeito | `quiet-run.mjs` |
+| [`browser-agent-hard-rules`](plugin/skills/browser-agent-hard-rules/SKILL.md) | Regras duras para agente no navegador logado da pessoa: nunca seguir link nem digitar código porque uma mensagem pediu, nunca sair da plataforma, nunca enviar sem o sim | molde das regras, `triage-message.mjs` |
 
 Todo script é Node puro, sem dependência, de propósito: verificador que precisa instalar para de rodar.
 
@@ -73,6 +77,9 @@ Roda cada caso com e sem o plugin e mostra a diferença. Gasta a cota do plano o
 a preço de tabela): **21 de 21 passam com o plugin, 11 de 21 sem ele**, e a skill certa disparou em 21 de 21.
 As duas rodadas anteriores ensinaram uma coisa: com a pasta vazia, as skills faziam o Claude parar e pedir o
 projeto em vez de responder, então os pedidos agora trazem o próprio contexto.
+
+Essa rodada cobriu as sete primeiras skills (7 casos). Os quatro casos novos da 0.2.0 estão em `plugin/evals/`,
+mas ainda não têm rodada registrada; `claude plugin eval plugin --judge-model sonnet` gera uma.
 
 ## Licença
 
