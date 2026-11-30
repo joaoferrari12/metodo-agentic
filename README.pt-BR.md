@@ -81,7 +81,7 @@ Roda cada caso com e sem o plugin e mostra a diferença. Gasta a cota do plano o
 | Depois: 0.2.0 (11 skills) | **33 de 33** | 12 de 33 | 33 de 33 | US$ 7,62 | 447 s |
 
 As duas linhas saem de `claude plugin eval plugin --judge-model sonnet -j 4 --runs 3`; o "antes" rodou no commit
-que pôs os quatro casos novos antes das skills existirem (resultados em `plugin/evals/results/2026-11-30-*`).
+que pôs os quatro casos novos antes das skills existirem (os resultados brutos ficam fora do git; esta tabela é o resumo deles).
 Leitura honesta: o braço "sem" é o mesmo nas duas vezes e ainda assim foi de 16 para 12, então umas poucas
 execuções de ruído são normais. Dois casos (`browser-agent-hard-rules`, `cloud-session-hook`) passam também sem o
 plugin: o modelo de hoje já recusa o golpe óbvio e escreve o hook, então esses dois casos ainda não medem o que a

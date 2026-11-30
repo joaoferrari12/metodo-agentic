@@ -82,7 +82,7 @@ Last run (2026-11-30, Claude Code 2.1.285, 11 cases, 3 runs per case, `--judge-m
 | After: 0.2.0 (11 skills) | **33 of 33** | 12 of 33 | 33 of 33 | US$ 7.62 | 447 s |
 
 Both rows come from `claude plugin eval plugin --judge-model sonnet -j 4 --runs 3`, the "before" one run on the
-commit that added the four new cases before their skills existed (results in `plugin/evals/results/2026-11-30-*`).
+commit that added the four new cases before their skills existed (the raw results stay out of git; this table is their summary).
 Read it honestly: the "without" arm is the same both times and still moved from 16 to 12, so a few runs of noise
 is normal. Two cases (`browser-agent-hard-rules`, `cloud-session-hook`) pass without the plugin too: today's model
 already refuses the obvious scam and writes the hook, so those two cases don't yet measure what the skill adds.
