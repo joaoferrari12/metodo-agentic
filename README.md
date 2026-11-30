@@ -36,18 +36,23 @@ checker that stops running.
 
 ## Where this came from
 
-I built it while shipping [Ferra](https://app.ferraia.com), a multi-tenant SaaS for small service
-businesses, solo, with Claude Code doing most of the typing, from July 2026. The numbers, measured in that product's repositories on
-2026-10-03:
+I built it while shipping [Sócia](https://oisocia.com.br) (called Ferra until 2026-11-19; the app is at
+app.oisocia.com.br), a multi-tenant SaaS for small service businesses, solo, with Claude Code doing most
+of the typing, from July 2026. The numbers, measured in that product's repositories on two dates:
 
-| | | How it was measured |
-|---|---:|---|
-| Decision records | 208 | `ls docs/adr \| grep -c ADR-` |
-| Database migrations | 133 | count of migration files |
-| Test files | 305 | test files in the web app |
-| Commits in September 2026 | 1,231 | `git log --since=2026-09-01 --until=2026-10-01`, three repositories |
-| Minutes per item, one agent alone | 4 to 12 | `measure-pace` |
-| Minutes per item, with a second agent in a terminal | 14 to 17 | `measure-pace` |
+| | 2026-10-03 | 2026-11-30 | How the second was measured |
+|---|---:|---:|---|
+| Decision records | 208 | 212 | `ls docs/adr \| grep -c ADR-` |
+| Database migrations | 133 | 148 | `ls supabase/migrations \| wc -l` |
+| Test files | 305 | 367 | `git ls-files \| grep -E '\.(test\|spec)\.tsx?$' \| wc -l`, web app |
+| Commits in September 2026 | 1,231 | 1,231 | `git log --since=2026-09-01 --until=2026-10-01 --oneline \| wc -l`, three repositories |
+| Commits in November 2026 | | 176 | same command, `--since=2026-11-01 --until=2026-12-01` |
+| Minutes per item, one agent alone | 4 to 12 | | `measure-pace` |
+| Minutes per item, with a second agent in a terminal | 14 to 17 | | `measure-pace` |
+
+The test-file count run again at the 2026-10-03 commit with the command above gives 298, not 305: the
+first figure was published without its command and I could not reproduce it, so only compare the 2026-11-30 column with itself. The
+pace rows were measured once, on 2026-10-03, and are not repeated.
 
 Every skill opens with the incident that made it necessary. The examples are rewritten with invented
 businesses; no code, schema or data from the product is in this repository, and a guard

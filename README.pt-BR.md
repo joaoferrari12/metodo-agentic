@@ -35,18 +35,24 @@ Todo script é Node puro, sem dependência, de propósito: verificador que preci
 
 ## De onde veio
 
-Construí enquanto punha no ar, sozinho, o [Ferra](https://app.ferraia.com), um SaaS multiempresa para
-pequenos negócios de serviço, com o Claude Code digitando a maior parte, desde julho de 2026. Os números, medidos nos repositórios desse
-produto em 03/10/2026:
+Construí enquanto punha no ar, sozinho, a [Sócia](https://oisocia.com.br) (chamada Ferra até 19/11/2026;
+o app fica em app.oisocia.com.br), um SaaS multiempresa para pequenos negócios de serviço, com o Claude
+Code digitando a maior parte, desde julho de 2026. Os números, medidos nos repositórios desse produto em
+duas datas:
 
-| | | Como foi medido |
-|---|---:|---|
-| Registros de decisão | 208 | `ls docs/adr \| grep -c ADR-` |
-| Migrações de banco | 133 | contagem dos arquivos de migração |
-| Arquivos de teste | 305 | arquivos de teste do app web |
-| Commits em setembro de 2026 | 1.231 | `git log --since=2026-09-01 --until=2026-10-01`, três repositórios |
-| Minutos por item, um agente sozinho | 4 a 12 | `measure-pace` |
-| Minutos por item, com um segundo agente no terminal | 14 a 17 | `measure-pace` |
+| | 03/10/2026 | 30/11/2026 | Como foi medido a segunda |
+|---|---:|---:|---|
+| Registros de decisão | 208 | 212 | `ls docs/adr \| grep -c ADR-` |
+| Migrações de banco | 133 | 148 | `ls supabase/migrations \| wc -l` |
+| Arquivos de teste | 305 | 367 | `git ls-files \| grep -E '\.(test\|spec)\.tsx?$' \| wc -l`, app web |
+| Commits em setembro de 2026 | 1.231 | 1.231 | `git log --since=2026-09-01 --until=2026-10-01 --oneline \| wc -l`, três repositórios |
+| Commits em novembro de 2026 | | 176 | mesmo comando, `--since=2026-11-01 --until=2026-12-01` |
+| Minutos por item, um agente sozinho | 4 a 12 | | `measure-pace` |
+| Minutos por item, com um segundo agente no terminal | 14 a 17 | | `measure-pace` |
+
+Rodando o mesmo comando de arquivos de teste no commit de 03/10/2026 dá 298, não 305: o primeiro número
+foi publicado sem o comando e não consegui reproduzi-lo, então compare a coluna de 30/11 só com ela mesma. As linhas de
+ritmo foram medidas uma vez, em 03/10/2026, e não foram repetidas.
 
 Cada skill abre com o incidente que a tornou necessária. Os exemplos foram reescritos com negócios
 inventados; nenhum código, esquema ou dado do produto está neste repositório, e uma guarda

@@ -1,6 +1,6 @@
 {
   "name": "joaoferrari12",
-  "owner": { "name": "Joao Victor", "url": "https://github.com/joaoferrari12" },
+  "owner": { "name": "João Victor Ferrari", "url": "https://github.com/joaoferrari12" },
   "description": "Skills for shipping production software with Claude Code: runs, guards that refuse, batteries that log right and wrong, and verdicts measured in git.",
   "plugins": [
     {

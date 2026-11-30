@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "A working method for building production software with Claude Code, as installable skills: plan a run, guard that refuses, right-and-wrong battery, docs that point instead of repeat, three-bucket verdict, cloud session hook, pace measured in git.",
   "author": {
-    "name": "Joao Victor",
+    "name": "João Victor Ferrari",
     "url": "https://github.com/joaoferrari12"
   },
   "homepage": "https://github.com/joaoferrari12/metodo-agentic",
