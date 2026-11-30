@@ -1,7 +1,7 @@
 {
   "name": "metodo-agentic",
   "displayName": "Método Agentic",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A working method for building production software with Claude Code, as installable skills: plan a run, guard that refuses, right-and-wrong battery, docs that point instead of repeat, three-bucket verdict, cloud session hook, pace measured in git, orchestrator with a board, builders in worktrees, battery on a quiet machine, hard rules for a browser agent.",
   "author": {
     "name": "João Victor Ferrari",
