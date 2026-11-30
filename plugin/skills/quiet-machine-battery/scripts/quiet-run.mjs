@@ -107,9 +107,12 @@ async function waitQuiet() {
 }
 
 const runOnce = () => new Promise((res) => {
-  // On Windows, npm and friends are .cmd shims that only start through a shell. Everything else is
-  // started directly, so arguments keep their quoting.
-  const shim = process.platform === 'win32' && /^(npm|npx|pnpm|yarn)$|\.(cmd|bat)$/i.test(cmd[0])
+  // On Windows a bare name (claude, npm, tsx) is usually a .cmd/.ps1 shim, not an .exe, and spawn() without a
+  // shell cannot start it (ENOENT). So npm and friends, and any bare name with no .exe/.com on PATH, go through
+  // the shell; everything else starts directly, so arguments keep their quoting.
+  const exeOnPath = (n) => (process.env.PATH || '').split(';').some((d) => d && ['.exe', '.com'].some((x) => existsSync(`${d}\\${n}${x}`)))
+  const shim = process.platform === 'win32' &&
+    (/^(npm|npx|pnpm|yarn)$|\.(cmd|bat)$/i.test(cmd[0]) || (!/[\\/.]/.test(cmd[0]) && !exeOnPath(cmd[0])))
   const q = (a) => (/[\s"]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a)
   const p = shim ? spawn(cmd.map(q).join(' '), { stdio: 'inherit', shell: true }) : spawn(cmd[0], cmd.slice(1), { stdio: 'inherit' })
   p.on('exit', (code, sig) => res(code ?? (sig ? 1 : 1)))
