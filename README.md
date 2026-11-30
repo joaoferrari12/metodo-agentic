@@ -74,16 +74,20 @@ claude plugin eval plugin
 It runs each case with and without the plugin and reports the difference. It uses your plan or API
 credits.
 
-Last run (2026-11-30, Claude Code 2.1.285, 11 cases, 3 runs per case, `--judge-model sonnet`, `-j 4`):
+Runs of 2026-11-30 (Claude Code 2.1.285, 11 cases, 3 runs per case, `--judge-model sonnet`, `-j 4`):
 
 | | With the plugin | Without it | Right skill fired | Cost at list price | Time |
 |---|---:|---:|---:|---:|---:|
 | Before: 0.1.0 (7 skills) against all 11 cases | 27 of 33 | 16 of 33 | 21 of 21 on the old cases, 0 on the new | US$ 7.85 | 520 s |
 | After: 0.2.0 (11 skills) | **33 of 33** | 12 of 33 | 33 of 33 | US$ 7.62 | 447 s |
+| Rerun on a quiet machine, before: 0.1.0 | 26 of 33 | 15 of 33 | 21 of 21 on the old cases, 0 on the new | US$ 7.84 | 493 s |
+| Rerun on a quiet machine, after: 0.2.1 | **32 of 33** | 13 of 33 | 33 of 33 | US$ 7.59 | 452 s |
 
 Both rows come from `claude plugin eval plugin --judge-model sonnet -j 4 --runs 3`, the "before" one run on the
 commit that added the four new cases before their skills existed (the raw results stay out of git; this table is their summary).
-Read it honestly: the "without" arm is the same both times and still moved from 16 to 12, so a few runs of noise
+The first two rows ran with the CPU at 59 % and other agents building; the last two ran alone, through the
+`quiet-machine-battery` lock, with the CPU under 50 %. The one miss in the quiet "after" run is `plan-run`, 1 of 3
+runs failed by the judge (it also missed 1 of 3 in the quiet "before" run), so that case is not stable yet. Read it honestly: the "without" arm is the same both times and still moved from 16 to 12, so a few runs of noise
 is normal. Two cases (`browser-agent-hard-rules`, `cloud-session-hook`) pass without the plugin too: today's model
 already refuses the obvious scam and writes the hook, so those two cases don't yet measure what the skill adds.
 The first run (2026-10-03, 7 cases) was 21 of 21 with the plugin and 11 of 21 without; the two runs before it

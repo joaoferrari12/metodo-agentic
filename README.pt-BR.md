@@ -73,16 +73,20 @@ claude plugin eval plugin
 
 Roda cada caso com e sem o plugin e mostra a diferença. Gasta a cota do plano ou crédito de API.
 
-Última rodada (30/11/2026, Claude Code 2.1.285, 11 casos, 3 execuções por caso, `--judge-model sonnet`, `-j 4`):
+Rodadas de 30/11/2026 (Claude Code 2.1.285, 11 casos, 3 execuções por caso, `--judge-model sonnet`, `-j 4`):
 
 | | Com o plugin | Sem ele | Skill certa disparou | Custo a preço de tabela | Tempo |
 |---|---:|---:|---:|---:|---:|
 | Antes: 0.1.0 (7 skills) contra os 11 casos | 27 de 33 | 16 de 33 | 21 de 21 nos casos antigos, 0 nos novos | US$ 7,85 | 520 s |
 | Depois: 0.2.0 (11 skills) | **33 de 33** | 12 de 33 | 33 de 33 | US$ 7,62 | 447 s |
+| De novo com a máquina quieta, antes: 0.1.0 | 26 de 33 | 15 de 33 | 21 de 21 nos casos antigos, 0 nos novos | US$ 7,84 | 493 s |
+| De novo com a máquina quieta, depois: 0.2.1 | **32 de 33** | 13 de 33 | 33 de 33 | US$ 7,59 | 452 s |
 
 As duas linhas saem de `claude plugin eval plugin --judge-model sonnet -j 4 --runs 3`; o "antes" rodou no commit
 que pôs os quatro casos novos antes das skills existirem (os resultados brutos ficam fora do git; esta tabela é o resumo deles).
-Leitura honesta: o braço "sem" é o mesmo nas duas vezes e ainda assim foi de 16 para 12, então umas poucas
+As duas primeiras linhas rodaram com a CPU em 59 % e outros agentes construindo; as duas últimas rodaram sozinhas,
+pela trava da `quiet-machine-battery`, com a CPU abaixo de 50 %. A única falha da rodada quieta "depois" é o `plan-run`:
+1 de 3 execuções reprovada pelo juiz (também errou 1 de 3 na quieta "antes"), então esse caso ainda não é estável. Leitura honesta: o braço "sem" é o mesmo nas duas vezes e ainda assim foi de 16 para 12, então umas poucas
 execuções de ruído são normais. Dois casos (`browser-agent-hard-rules`, `cloud-session-hook`) passam também sem o
 plugin: o modelo de hoje já recusa o golpe óbvio e escreve o hook, então esses dois casos ainda não medem o que a
 skill acrescenta. A primeira rodada (03/10/2026, 7 casos) deu 21 de 21 com o plugin e 11 de 21 sem; as duas
