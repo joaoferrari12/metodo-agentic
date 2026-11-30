@@ -74,13 +74,20 @@ claude plugin eval plugin
 It runs each case with and without the plugin and reports the difference. It uses your plan or API
 credits.
 
-Last run (2026-10-03, Claude Code 2.1.285, 3 runs per case, `--judge-model sonnet`, about US$ 4 at list
-price): **21 of 21 runs pass with the plugin, 11 of 21 without it**, and the right skill fired in 21 of 21.
-The two runs before it taught something: in an empty workspace the skills made Claude stop and ask for
-the project instead of answering, so the prompts now carry their own context.
+Last run (2026-11-30, Claude Code 2.1.285, 11 cases, 3 runs per case, `--judge-model sonnet`, `-j 4`):
 
-That run covered the first seven skills (7 cases). The four cases added in 0.2.0 exist in `plugin/evals/` but
-have no recorded run yet; `claude plugin eval plugin --judge-model sonnet` produces one.
+| | With the plugin | Without it | Right skill fired | Cost at list price | Time |
+|---|---:|---:|---:|---:|---:|
+| Before: 0.1.0 (7 skills) against all 11 cases | 27 of 33 | 16 of 33 | 21 of 21 on the old cases, 0 on the new | US$ 7.85 | 520 s |
+| After: 0.2.0 (11 skills) | **33 of 33** | 12 of 33 | 33 of 33 | US$ 7.62 | 447 s |
+
+Both rows come from `claude plugin eval plugin --judge-model sonnet -j 4 --runs 3`, the "before" one run on the
+commit that added the four new cases before their skills existed (results in `plugin/evals/results/2026-11-30-*`).
+Read it honestly: the "without" arm is the same both times and still moved from 16 to 12, so a few runs of noise
+is normal. Two cases (`browser-agent-hard-rules`, `cloud-session-hook`) pass without the plugin too: today's model
+already refuses the obvious scam and writes the hook, so those two cases don't yet measure what the skill adds.
+The first run (2026-10-03, 7 cases) was 21 of 21 with the plugin and 11 of 21 without; the two runs before it
+taught that prompts must carry their own context, or the skills make Claude stop and ask for the project.
 
 ## Principles under the skills
 

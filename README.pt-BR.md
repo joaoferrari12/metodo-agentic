@@ -73,13 +73,20 @@ claude plugin eval plugin
 
 Roda cada caso com e sem o plugin e mostra a diferença. Gasta a cota do plano ou crédito de API.
 
-Última rodada (03/10/2026, Claude Code 2.1.285, 3 execuções por caso, `--judge-model sonnet`, cerca de US$ 4
-a preço de tabela): **21 de 21 passam com o plugin, 11 de 21 sem ele**, e a skill certa disparou em 21 de 21.
-As duas rodadas anteriores ensinaram uma coisa: com a pasta vazia, as skills faziam o Claude parar e pedir o
-projeto em vez de responder, então os pedidos agora trazem o próprio contexto.
+Última rodada (30/11/2026, Claude Code 2.1.285, 11 casos, 3 execuções por caso, `--judge-model sonnet`, `-j 4`):
 
-Essa rodada cobriu as sete primeiras skills (7 casos). Os quatro casos novos da 0.2.0 estão em `plugin/evals/`,
-mas ainda não têm rodada registrada; `claude plugin eval plugin --judge-model sonnet` gera uma.
+| | Com o plugin | Sem ele | Skill certa disparou | Custo a preço de tabela | Tempo |
+|---|---:|---:|---:|---:|---:|
+| Antes: 0.1.0 (7 skills) contra os 11 casos | 27 de 33 | 16 de 33 | 21 de 21 nos casos antigos, 0 nos novos | US$ 7,85 | 520 s |
+| Depois: 0.2.0 (11 skills) | **33 de 33** | 12 de 33 | 33 de 33 | US$ 7,62 | 447 s |
+
+As duas linhas saem de `claude plugin eval plugin --judge-model sonnet -j 4 --runs 3`; o "antes" rodou no commit
+que pôs os quatro casos novos antes das skills existirem (resultados em `plugin/evals/results/2026-11-30-*`).
+Leitura honesta: o braço "sem" é o mesmo nas duas vezes e ainda assim foi de 16 para 12, então umas poucas
+execuções de ruído são normais. Dois casos (`browser-agent-hard-rules`, `cloud-session-hook`) passam também sem o
+plugin: o modelo de hoje já recusa o golpe óbvio e escreve o hook, então esses dois casos ainda não medem o que a
+skill acrescenta. A primeira rodada (03/10/2026, 7 casos) deu 21 de 21 com o plugin e 11 de 21 sem; as duas
+anteriores ensinaram que o pedido tem de trazer o próprio contexto, senão as skills fazem o Claude parar e pedir o projeto.
 
 ## Licença
 
